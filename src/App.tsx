@@ -4,6 +4,63 @@ import { Menu, X, ChevronLeft, ChevronRight, Linkedin, Github } from 'lucide-rea
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  const clubDetails = [
+  {
+    id: 1,
+    title: "Workshops and Seminars",
+    description: "Regular sessions hosted by industry experts and faculty provide students with technical knowledge and practical skills to apply in their projects. These workshops cover a wide range of topics, ensuring students stay up-to-date with emerging trends and technologies."
+  },
+  {
+    id: 2,
+    title: "Networking and Resource Sharing",
+    description: "iCreate connects students with alumni, professionals, and peers, creating opportunities for knowledge exchange and collaboration. In addition, the community offers access to essential tools, software, and mentorship to help students develop their projects and enhance their technical abilities."
+  },
+  {
+    id: 3,
+    title: "Project Showcases and Mega Events",
+    description: "Students can showcase their projects, receive feedback, and gain recognition during regular presentations and competitions such as RoboWar not only inspire creativity and competition but also allow students to collaborate and test their skills in real-world scenarios."
+  }
+];
+
+const teamMembers = [
+  {
+    id: 1,
+    initials: "AV",
+    name: "Alex Volkov",
+    role: "President",
+    linkedin: "#",
+    github: "#",
+    color: "bg-blue-500"
+  },
+  {
+    id: 2,
+    initials: "BC",
+    name: "Ben Carter",
+    role: "Vice President",
+    linkedin: "#",
+    github: "#",
+    color: "bg-pink-500"
+  },
+  {
+    id: 3,
+    initials: "CD",
+    name: "Chloe Davis",
+    role: "Events Lead",
+    linkedin: "#",
+    github: "#",
+    color: "bg-purple-500"
+  },
+  {
+    id: 4,
+    initials: "DL",
+    name: "David Lee",
+    role: "Tech Lead",
+    linkedin: "#",
+    github: "#",
+    color: "bg-orange-500"
+  },
+];
+
   return (
     <div className="min-h-screen bg-black">
       {/* Header */}
@@ -93,112 +150,52 @@ function App() {
 
       {/* Club Details Section */}
       <section className="container mx-auto px-6 py-16">
-        <h2 className="text-3xl font-bold text-center mb-16">
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">Club Details</span>
-        </h2>
-        
-        <div className="grid md:grid-cols-3 gap-8">
-          {/* Card 1 */}
-          <div className="bg-gray-800 rounded-lg p-6 relative">
-            <div className="absolute top-4 left-4 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-sm">
-              1
+      <h2 className="text-3xl font-bold text-center mb-16">
+        <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">Club Details</span>
+      </h2>
+      <div className="grid md:grid-cols-3 gap-8">
+        {clubDetails.map((detail) => (
+          <div key={detail.id} className="bg-gray-800 rounded-lg p-6 relative">
+            <div className={`absolute top-4 left-4 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm ${
+              detail.id === 1 ? 'bg-blue-500' : detail.id === 2 ? 'bg-purple-500' : 'bg-pink-500'
+            }`}>
+              {detail.id}
             </div>
             <div className="mt-8">
-              <h3 className="text-white text-lg font-semibold mb-4">Workshops and Seminars</h3>
-              <p className="text-gray-400 text-sm leading-relaxed">
-                Regular sessions hosted by industry experts and faculty provide students with technical knowledge and practical skills to apply in their projects. These workshops cover a wide range of topics, ensuring students stay up-to-date with emerging trends and technologies.
-              </p>
+              <h3 className="text-white text-lg font-semibold mb-4">{detail.title}</h3>
+              <p className="text-gray-400 text-sm leading-relaxed">{detail.description}</p>
             </div>
           </div>
-
-          {/* Card 2 */}
-          <div className="bg-gray-800 rounded-lg p-6 relative">
-            <div className="absolute top-4 left-4 w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold text-sm">
-              2
-            </div>
-            <div className="mt-8">
-              <h3 className="text-white text-lg font-semibold mb-4">Networking and Resource Sharing</h3>
-              <p className="text-gray-400 text-sm leading-relaxed">
-                iCreate connects students with alumni, professionals, and peers, creating opportunities for knowledge exchange and collaboration. In addition, the community offers access to essential tools, software, and mentorship to help students develop their projects and enhance their technical abilities.
-              </p>
-            </div>
-          </div>
-
-          {/* Card 3 */}
-          <div className="bg-gray-800 rounded-lg p-6 relative">
-            <div className="absolute top-4 left-4 w-8 h-8 bg-pink-500 rounded-full flex items-center justify-center text-white font-bold text-sm">
-              3
-            </div>
-            <div className="mt-8">
-              <h3 className="text-white text-lg font-semibold mb-4">Project Showcases and Mega Events</h3>
-              <p className="text-gray-400 text-sm leading-relaxed">
-                Students can showcase their projects, receive feedback, and gain recognition during regular presentations and competitions such as RoboWar not only inspire creativity and competition but also allow students to collaborate and test their skills in real-world scenarios.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+        ))}
+      </div>
+    </section>
 
       {/* Meet The Team Section */}
       <section className="container mx-auto px-6 py-16">
-        <h2 className="text-3xl font-bold text-center mb-16">
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">Meet The Team</span>
-        </h2>
-        
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-          {/* Team Member 1 */}
-          <div className="text-center">
-            <div className="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-2xl mx-auto mb-4">
-              AV
+      <h2 className="text-3xl font-bold text-center mb-16">
+        <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">Meet The Team</span>
+      </h2>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+        {teamMembers.map((member) => (
+          <div key={member.id} className="text-center">
+            <div className={`w-20 h-20 ${member.color} rounded-full flex items-center justify-center text-white font-bold text-2xl mx-auto mb-4`}>
+              {member.initials}
             </div>
-            <h4 className="text-white font-semibold mb-1">Alex Volkov</h4>
-            <p className="text-gray-400 text-sm mb-3">President</p>
+            <h4 className="text-white font-semibold mb-1">{member.name}</h4>
+            <p className="text-gray-400 text-sm mb-3">{member.role}</p>
             <div className="flex justify-center space-x-2">
-              <Linkedin size={16} className="text-gray-400 hover:text-white cursor-pointer" />
-              <Github size={16} className="text-gray-400 hover:text-white cursor-pointer" />
+              {/* Assuming `Linkedin` and `Github` are components */}
+              <a href={member.linkedin} aria-label={`${member.name}'s LinkedIn`}>
+                <Linkedin size={16} className="text-gray-400 hover:text-white cursor-pointer" />
+              </a>
+              <a href={member.github} aria-label={`${member.name}'s Github`}>
+                <Github size={16} className="text-gray-400 hover:text-white cursor-pointer" />
+              </a>
             </div>
           </div>
-
-          {/* Team Member 2 */}
-          <div className="text-center">
-            <div className="w-20 h-20 bg-pink-500 rounded-full flex items-center justify-center text-white font-bold text-2xl mx-auto mb-4">
-              BD
-            </div>
-            <h4 className="text-white font-semibold mb-1">Ben Carter</h4>
-            <p className="text-gray-400 text-sm mb-3">Vice President</p>
-            <div className="flex justify-center space-x-2">
-              <Linkedin size={16} className="text-gray-400 hover:text-white cursor-pointer" />
-              <Github size={16} className="text-gray-400 hover:text-white cursor-pointer" />
-            </div>
-          </div>
-
-          {/* Team Member 3 */}
-          <div className="text-center">
-            <div className="w-20 h-20 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold text-2xl mx-auto mb-4">
-              CH
-            </div>
-            <h4 className="text-white font-semibold mb-1">Chloe Davis</h4>
-            <p className="text-gray-400 text-sm mb-3">Events Lead</p>
-            <div className="flex justify-center space-x-2">
-              <Linkedin size={16} className="text-gray-400 hover:text-white cursor-pointer" />
-              <Github size={16} className="text-gray-400 hover:text-white cursor-pointer" />
-            </div>
-          </div>
-
-          {/* Team Member 4 */}
-          <div className="text-center">
-            <div className="w-20 h-20 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold text-2xl mx-auto mb-4">
-              DL
-            </div>
-            <h4 className="text-white font-semibold mb-1">David Lee</h4>
-            <p className="text-gray-400 text-sm mb-3">Tech Lead</p>
-            <div className="flex justify-center space-x-2">
-              <Linkedin size={16} className="text-gray-400 hover:text-white cursor-pointer" />
-              <Github size={16} className="text-gray-400 hover:text-white cursor-pointer" />
-            </div>
-          </div>
-        </div>
-      </section>
+        ))}
+      </div>
+    </section>
 
       {/* Got a Query Section */}
       <section className="container mx-auto px-6 py-16">
